@@ -24,6 +24,30 @@
           "value": "该分类刻画测地流的 Liouville 纤维如何与重特征值边界相交，并辨认正则积分值处的区域纤维变化，为考察同一 Benenti 系统加入势后的行为提供基准。"
         }
       },
+      "review": {
+        "boundary_cases": "The repeated-root set belongs to the nonnegative region and is tracked separately. At zero first integral, the second value is split by sign and the zero value pair has its marked zero section.",
+        "correspondence": {
+          "conclusion": "The target gives a global coordinate form, the exact critical locus, a homeomorphic model of each fiber with marked subsets, and two exact classifications of local topological bifurcation values.",
+          "correspondence": "Coordinate projections encode the Hamiltonian and its first integral, the discriminant sign and equality encode the two regions and boundary, and a homeomorphism commuting with the value projection encodes local product structure.",
+          "definitions": "The canonical real cotangent coordinates give four real variables and two ordered integral values. The integral pair has the sign of the paper’s geodesic Hamiltonian and the negative of its second geodesic integral.",
+          "hypotheses": "All real phase points and all real pairs of joint integral values are included. There is no potential, compactness restriction, or requirement of distinct real eigenvalues.",
+          "reviewer": "site-review-ozRKwNu7W8nwYaMji1RZBOqgOM5ETueT2-z4qQLMOA4",
+          "scope": "The chosen answer is the marked topological classification in the fixed two-dimensional potential-free system. It formalizes the open wording about bifurcation by local topological triviality over the value plane.",
+          "source_statement": "Section 4.1, Problem 5 asks for the Liouville foliation of the system just defined, the difference between the two spectral regions, and whether there is a bifurcation."
+        },
+        "dependencies": "The original integral formulas and Proposition 3.1 justify the geometric reading. The Lean target uses real analysis and topology from Mathlib and assumes neither a classification nor a product theorem.",
+        "domains": "The phase space is the real cotangent bundle over the affine plane and the values range over the whole real plane. The region named for complex eigenvalues is still part of the real phase space.",
+        "evidence": {
+          "audit_sha256": "697bd6c1baa7ddd3430fe4b32bde951623d510fc59254c8fdc19bc4867711f65",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a355b666fe8d6847a78783ac12126e2165e67b0225c3d0da72184fa877cf4934"
+        },
+        "nonvacuity": "The phase and value spaces are concrete real products. Each value has a nonempty level and the region conditions impose genuine constraints, including levels missing the nonnegative region entirely.",
+        "preparer": "site-publication-5e5228ac6b4ff97a677704576c46fb7ea1530ae2",
+        "reviewer": "site-review-ozRKwNu7W8nwYaMji1RZBOqgOM5ETueT2-z4qQLMOA4",
+        "source_sha256": "a51ad05ac383e06deddcb9e67355cbd2d695efd21b0f829043e85769eb6bf14c",
+        "target_digest": "db627427152aa732f5b941a23247948c0b642ebad5363290cbd11c3f559ce842"
+      },
       "source": {
         "authors": [
           "Alexey V. Bolsinov",
@@ -36,7 +60,7 @@
         "revision": "5e5228ac6b4ff97a677704576c46fb7ea1530ae2",
         "sha256": "a51ad05ac383e06deddcb9e67355cbd2d695efd21b0f829043e85769eb6bf14c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "db627427152aa732f5b941a23247948c0b642ebad5363290cbd11c3f559ce842"
     }
   }
