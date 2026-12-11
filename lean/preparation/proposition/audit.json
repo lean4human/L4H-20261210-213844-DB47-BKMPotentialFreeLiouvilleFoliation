@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The coordinate definitions are meaningful at zero momenta and repeated eigenvalues. No square root or division by a momentum is used in the map.",
+      "clause": "phase-and-integrals",
+      "conclusion": "The momentum map is the ordered pair of the two displayed quadratic polynomials. Its joint level is defined by exact equality to the ordered value.",
+      "definitions": "The projections select the base coordinates and their momenta in the published order. The Hamiltonian and first integral retain the common factor of one half and all signs.",
+      "dependencies": "The real coordinate model comes from the trivialization of the cotangent bundle of the real plane. Commutation is supplied by Proposition 3.1 as background for the explicit map.",
+      "hypotheses": "The geodesic system uses the paper’s inverse metric and canonical symplectic chart, with no potential. The second integral is the negative of the second geodesic integral of Proposition 3.1.",
+      "nonvacuity": "Both quadratic forms are defined at every real point. The zero covector is always in the joint level of the zero pair.",
+      "quantifiers": "The four coordinates are unrestricted real variables and both ordered integral values range over the real plane.",
+      "scope_and_credit": "The matrices, canonical chart and commuting integral formulas are due to the three paper authors. The finite-dimensional real product encodes that chart for the topological classification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coordinate change is defined at zero momentum and on the repeated-root boundary. The shifts can be undone globally without dividing by a variable.",
+      "clause": "global-coordinate-form",
+      "conclusion": "The target retains the ordered integral values and puts the first in product form. Twice the second is the new second base coordinate times the square of the second momentum minus two specified terms.",
+      "definitions": "The second base coordinate subtracts one quarter of the square of the first. The first momentum is shifted by one half of the product of the first base coordinate and second momentum.",
+      "dependencies": "This obligation is a coordinate reduction for the frozen quadratic pair. The discriminant becomes minus four times the new second base coordinate.",
+      "hypotheses": "The normal form uses only the two quadratic integrals in the real cotangent coordinates. It requires no coordinate separation and no restriction to one spectral region.",
+      "nonvacuity": "Because the first base and second momentum coordinates are unchanged, both shifts can be inverted by reversing them, so the global quantifier does not hide a branch restriction.",
+      "quantifiers": "The target asks for one homeomorphism of the entire phase space with the displayed coordinate identities at every phase point.",
+      "scope_and_credit": "The authors give the base coordinates in Section 4.2. The cotangent lift and its joint normal form are an auxiliary obligation of this registration of Problem 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both derivatives vanish at zero momenta. Off the section, the second-momentum-zero case is included along with points of nonzero second momentum.",
+      "clause": "critical-locus",
+      "conclusion": "The target requires both the dependence on the zero section and independence off it, giving exactly the singular point locus of the joint map.",
+      "definitions": "The criticality condition is linear dependence of the two Fréchet differentials as continuous real linear maps. The zero section sets both momentum coordinates to zero.",
+      "dependencies": "The stationary property on the zero section follows from vanishing differentials and the canonical symplectic form. The target directly captures the joint-map rank condition.",
+      "hypotheses": "The differential condition applies to the explicit smooth quadratic-in-momentum integrals on the whole real cotangent chart.",
+      "nonvacuity": "The critical set is a genuine real plane and its complement contains regular points. Both directions of the equivalence determine geometric subsets.",
+      "quantifiers": "The equivalence is asserted at every phase point. The two real scalar coefficients are existentially quantified with at least one nonzero.",
+      "scope_and_credit": "The original text identifies the zero section and notes stationarity. The frozen statement packages the exact dependence criterion for the problem’s singular fibers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the zero pair the model requires zero first momentum and either zero second momentum or zero second base coordinate. The intersection of these planes is retained in the subspace topology.",
+      "clause": "full-fibers",
+      "conclusion": "The models distinguish two planar components when the first value is nonzero or the first is zero with positive second, four planar components on the negative half-axis, and two planes joined along a line at zero. The zero section is marked in the central fiber.",
+      "definitions": "The domain is the subspace of phase points whose momentum value equals the given pair. The model is a subspace of four real coordinates cut out by explicit cases.",
+      "dependencies": "The model describes the joint levels of the explicit Hamiltonian pair. The coordinate reduction and the criticality condition identify its relation to the original phase points.",
+      "hypotheses": "No regularity condition is imposed on the value. The models depend on whether the first value vanishes and, when it vanishes, on the sign of the second.",
+      "nonvacuity": "The model has points in all cases. In the normal form the branches with nonzero second momentum realize any specified pair by choosing an appropriate base coordinate.",
+      "quantifiers": "For each ordered real value the target requires a homeomorphism of the entire fiber and a critical-set correspondence at every point of that fiber.",
+      "scope_and_credit": "This answers the first sentence of Problem 5 for every real joint level, including levels containing critical points.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A whole spectral piece may be empty. At the zero level the zero section crosses the boundary, and the other planar branch is contained in the boundary.",
+      "clause": "regional-fibers",
+      "conclusion": "A single ambient homeomorphism records the two intersections and their incidence with the boundary, including how the marked pieces sit inside the full level.",
+      "definitions": "A nonnegative discriminant corresponds to nonpositive second base coordinate in the model. A zero discriminant corresponds to that coordinate being zero, and the complementary region has strictly negative discriminant.",
+      "dependencies": "The discriminant is the one in equation (28) and its sign agrees with the global flat coordinate formula. Complementation gives the strict-region condition from the stated biconditional.",
+      "hypotheses": "Both regions are subsets of the same real phase space. The repeated-root locus remains within the nonnegative region and is marked separately.",
+      "nonvacuity": "The target distinguishes the strictly negative region from the boundary even where the original roots coalesce. Fibers with nonzero first integral meet both regions and the boundary.",
+      "quantifiers": "The same homeomorphism for each real value must preserve region membership and boundary membership for every point of the full joint level.",
+      "scope_and_credit": "The second sentence of Problem 5 asks about the two regions. The additional boundary mark records their relation within each full fiber under the same homeomorphism.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The chosen neighborhood is open in the whole value plane. This tests changes across the zero-first-integral line and retains the repeated-root boundary in the marked case.",
+      "clause": "local-product-definition",
+      "conclusion": "With marks, biconditionals on the nonnegative region and equality boundary, together with bijectivity, send those subsets and the complementary strict region onto the required products.",
+      "definitions": "The map is over the value plane because its first coordinate equals the actual integral value. The other coordinate belongs to the central fiber.",
+      "dependencies": "The product construction depends on the subspace topologies of the fibers and of the open neighborhood and on the original momentum projection.",
+      "hypotheses": "The definition marks the spectral subsets when the Boolean parameter is true. For the full-fiber criterion the same definition imposes only the value projection condition.",
+      "nonvacuity": "Requiring the neighborhood to contain the central value excludes an empty neighborhood. A single homeomorphism over the neighborhood requires more than isolated pointwise fiber equivalences.",
+      "quantifiers": "At a base value the definition quantifies an open neighborhood and one homeomorphism on its full preimage. The required conditions hold at all points over the neighborhood.",
+      "scope_and_credit": "The last sentence of the original problem leaves bifurcation informal. The frozen manuscript explicitly chooses local topological triviality over the values as the convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The origin is included with the negative half-axis, and the positive half-axis is excluded from the full-fiber bifurcation set.",
+      "clause": "full-bifurcations",
+      "conclusion": "The target states that local product structure fails exactly when the first integral vanishes and the second is nonpositive. The equivalence also requires local trivializations at all other values.",
+      "definitions": "A full-fiber bifurcation value is a value at which the local product condition fails with no regional or boundary constraints.",
+      "dependencies": "The obstruction uses component counts in the full-fiber models. The complementary cases use local coordinates for the whole momentum family.",
+      "hypotheses": "The tested family consists of the full preimages for the ordered real integral pair of the original potential-free system.",
+      "nonvacuity": "Negative-second levels on the zero-first line have four components and the central one is connected. Nearby levels off the line have two components.",
+      "quantifiers": "The equivalence classifies every real pair of integral values, comparing it with an open neighborhood in the entire value plane.",
+      "scope_and_credit": "This instantiates the original bifurcation question using the manuscript’s full topological convention. The locus is a proposed answer in the frozen target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On the positive half-axis the full family can be locally trivial while the marked product fails because the central nonnegative region is empty and nearby levels meet it.",
+      "clause": "marked-bifurcations",
+      "conclusion": "The target identifies the entire zero-first-integral line as the locus of failure. It requires a region- and boundary-preserving local product at every value off that line.",
+      "definitions": "The relevant local product must keep both spectral regions and their repeated-root boundary, with the value map still equal to the product projection.",
+      "dependencies": "The marked case uses the region membership conditions in the product definition and the relative fiber model, with the discriminant-zero case tracked separately.",
+      "hypotheses": "The comparison uses the original real phase space across the boundary. It does not restrict neighborhoods to one side of the zero-first-integral line.",
+      "nonvacuity": "The obstructions along the nonpositive half-axis already apply to the full fibers. The empty regional piece on the positive half-axis is an additional genuine obstruction.",
+      "quantifiers": "The equivalence holds for every ordered real value using the marked local product definition on an open neighborhood in the whole value plane.",
+      "scope_and_credit": "This implements the original comparison and bifurcation questions together. The precise marked convention is given explicitly in the frozen manuscript.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a355b666fe8d6847a78783ac12126e2165e67b0225c3d0da72184fa877cf4934",
+  "repository": "lean4human/L4H-20261210-213844-DB47-BKMPotentialFreeLiouvilleFoliation",
+  "reviewer_operation": "site-review-ozRKwNu7W8nwYaMji1RZBOqgOM5ETueT2-z4qQLMOA4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "At arXiv version one, Section 4.1 defines the unrestricted real two-dimensional geodesic system and then asks three questions in Problem 5. The frozen target accounts for all three: the full Liouville level topology and critical part, the comparison across the nonnegative and strictly negative spectral regions with the repeated-root set retained, and the bifurcation behavior under both specified local product conventions. The coordinate normal form supports those obligations without assuming them. Proposition 3.1 supplies the commuting context. The separate projection task in Problem 6 and the potential introduced immediately afterward have their own scope.",
+  "source_digest": "a51ad05ac383e06deddcb9e67355cbd2d695efd21b0f829043e85769eb6bf14c",
+  "target_id": "proposition"
+}

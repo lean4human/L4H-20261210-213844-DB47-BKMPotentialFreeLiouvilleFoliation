@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Use the real phase space $T^*\\mathbb R^2$ with canonical coordinates $(w,z,p_1,p_2)$ and its canonical symplectic form. For the Benenti system without potentials, the paper uses\n$$\nM=\\begin{pmatrix}-w&1\\\\-z&0\\end{pmatrix},\n\\qquad\ng^{-1}=\\begin{pmatrix}0&1\\\\1&w\\end{pmatrix}.\n$$\nIts geodesic Hamiltonian and commuting first integral are\n$$\nh_0=\\tfrac12(2p_1p_2+wp_2^2),\n\\qquad\nf_0=\\tfrac12(-p_1^2-2wp_1p_2+(z-w^2)p_2^2).\n$$",
+      "id": "phase-and-integrals",
+      "lean_fragment": "let Phase := ℝ × ℝ × ℝ × ℝ\nlet Level := ℝ × ℝ\nlet w : Phase → ℝ := fun p => p.1\nlet z : Phase → ℝ := fun p => p.2.1\nlet p1 : Phase → ℝ := fun p => p.2.2.1\nlet p2 : Phase → ℝ := fun p => p.2.2.2\nlet h0 : Phase → ℝ := fun p => (2 * p1 p * p2 p + w p * (p2 p) ^ 2) / 2\nlet f0 : Phase → ℝ := fun p =>\n  (-((p1 p) ^ 2) - 2 * w p * p1 p * p2 p + (z p - (w p) ^ 2) * (p2 p) ^ 2) / 2\nlet momentum : Phase → Level := fun p => (h0 p, f0 p)\nlet discriminant : Phase → ℝ := fun p => (w p) ^ 2 - 4 * z p\nlet zeroSection : Phase → Prop := fun p => p1 p = 0 ∧ p2 p = 0\nlet Fiber := fun (b : Level) => {p : Phase // momentum p = b}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its geodesic Hamiltonian and commuting first integral are\n$$\nh_0=\\tfrac12(2p_1p_2+wp_2^2),\n\\qquad\nf_0=\\tfrac12(-p_1^2-2wp_1p_2+(z-w^2)p_2^2).\n$$",
+      "id": "global-coordinate-form",
+      "lean_fragment": "(∃ e : Phase ≃ₜ Phase, ∀ p : Phase,\n  let q := e p\n  w q = w p ∧ z q = z p - (w p) ^ 2 / 4 ∧\n    p1 q = p1 p + w p * p2 p / 2 ∧ p2 q = p2 p ∧\n    h0 p = p1 q * p2 q ∧\n    2 * f0 p = z q * (p2 q) ^ 2 - w q * h0 p - (p1 q) ^ 2) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Describe the Liouville foliation of this system. For every pair $(h,f)\\in\\mathbb R^2$, classify the topology and connected components of the full joint level $\\Phi^{-1}(h,f)$, including its singular part.",
+      "id": "critical-locus",
+      "lean_fragment": "(∀ p : Phase,\n  (∃ a b : ℝ, (a ≠ 0 ∨ b ≠ 0) ∧\n    a • fderiv ℝ h0 p + b • fderiv ℝ f0 p = 0) ↔ zeroSection p) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Describe the Liouville foliation of this system. For every pair $(h,f)\\in\\mathbb R^2$, classify the topology and connected components of the full joint level $\\Phi^{-1}(h,f)$, including its singular part.",
+      "id": "full-fibers",
+      "lean_fragment": "-- In the model, the four coordinate projections have the order (x, y, u, v).\nlet model : Level → Set Phase := fun b =>\n  {q | (b.1 ≠ 0 ∧ w q = 0 ∧ p1 q = 0 ∧ p2 q ≠ 0) ∨\n    (b = (0, 0) ∧ p1 q = 0 ∧ (p2 q = 0 ∨ z q = 0)) ∨\n    (b.1 = 0 ∧ p1 q = 0 ∧ p2 q ≠ 0 ∧\n      ((0 < b.2 ∧ z q = 1) ∨ (b.2 < 0 ∧ z q = -1))) ∨\n    (b.1 = 0 ∧ b.2 < 0 ∧ p2 q = 0 ∧ (p1 q = -1 ∨ p1 q = 1))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Describe its intersections with $R$ and $C$, and how they meet the repeated-root boundary $B$ in the full joint level.",
+      "id": "regional-fibers",
+      "lean_fragment": "(∀ b : Level,\n  ∃ e : Fiber b ≃ₜ ↥(model b), ∀ p : Fiber b,\n    (0 ≤ discriminant p.val ↔ z (e p).val ≤ 0) ∧\n    (discriminant p.val = 0 ↔ z (e p).val = 0) ∧\n    (zeroSection p.val ↔ b = (0, 0) ∧ p2 (e p).val = 0)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A region-preserving trivialization over a neighborhood $U$ of $(h,f)$ is a homeomorphism $\\Phi^{-1}(U)\\cong U\\times\\Phi^{-1}(h,f)$ over $U$ that carries the preimages in $R$, $C$ and $B$ to the products with the corresponding portions of the central fiber.",
+      "id": "local-product-definition",
+      "lean_fragment": "let localProduct : Bool → Level → Prop := fun preserveRegions b =>\n  ∃ U : Set Level, IsOpen U ∧ b ∈ U ∧\n    ∃ e : {p : Phase // momentum p ∈ U} ≃ₜ ({c : Level // c ∈ U} × Fiber b),\n      ∀ p : {p : Phase // momentum p ∈ U},\n        (e p).1.val = momentum p.val ∧\n          (preserveRegions = true →\n            ((0 ≤ discriminant p.val ↔ 0 ≤ discriminant (e p).2.val) ∧\n              (discriminant p.val = 0 ↔ discriminant (e p).2.val = 0)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine which integral values are bifurcation values for this family. Use failure of local topological triviality over the integral values as the criterion. Determine it both for the full fibers and for the fibers with the regions and boundary distinguished.",
+      "id": "full-bifurcations",
+      "lean_fragment": "(∀ b : Level, (¬ localProduct false b) ↔ b.1 = 0 ∧ b.2 ≤ 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine which integral values are bifurcation values for this family. Use failure of local topological triviality over the integral values as the criterion. Determine it both for the full fibers and for the fibers with the regions and boundary distinguished.",
+      "id": "marked-bifurcations",
+      "lean_fragment": "(∀ b : Level, (¬ localProduct true b) ↔ b.1 = 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5e5228ac6b4ff97a677704576c46fb7ea1530ae2",
+  "reading": {
+    "en": {
+      "contribution": "The target gives a global coordinate reduction, identifies the critical locus as the zero section, and models every joint fiber together with its two spectral pieces, their boundary and its critical part. It distinguishes the bifurcation values for the whole family from those for the family with the spectral regions and boundary marked.",
+      "credit": "Alexey V. Bolsinov, Andrey Yu. Konyaev and Vladimir S. Matveev pose Problem 5 in Section 4.1 of the 2026 preprint and give the geodesic integrals and the spectral division. Their Proposition 3.1 supplies commutation, and Section 4.2 records the flat base coordinates. The fiber models and local triviality criterion are the choices made for this formalization.",
+      "motivation": "The eigenvalues of the separation operator change from real to complex across a repeated-root boundary, while the Hamiltonian system evolves on a single real cotangent bundle. This makes it possible for the pieces of a fiber cut out by the spectral regions to change even along regular integral values.",
+      "statement": "Describe the Liouville foliation of this system. For every pair $(h,f)\\in\\mathbb R^2$, classify the topology and connected components of the full joint level $\\Phi^{-1}(h,f)$, including its singular part. Describe its intersections with $R$ and $C$, and how they meet the repeated-root boundary $B$ in the full joint level.\n\nDetermine which integral values are bifurcation values for this family. Use failure of local topological triviality over the integral values as the criterion. Determine it both for the full fibers and for the fibers with the regions and boundary distinguished. A region-preserving trivialization over a neighborhood $U$ of $(h,f)$ is a homeomorphism $\\Phi^{-1}(U)\\cong U\\times\\Phi^{-1}(h,f)$ over $U$ that carries the preimages in $R$, $C$ and $B$ to the products with the corresponding portions of the central fiber.",
+      "title": "The Liouville foliation of the potential-free Benenti system"
+    },
+    "zh": {
+      "contribution": "目标给出全局坐标化简，刻画作为临界点集的零截面，并对所有积分值的共同水平集建立模型，保留两个谱区、重根边界和临界部分。它分别确定完整纤维族和保留谱区及边界的纤维族的分岔值。",
+      "credit": "阿列克谢·博尔西诺夫、安德烈·科尼亚耶夫和弗拉基米尔·马特维耶夫在二〇二六年预印本第 4.1 节提出第 5 题，给出测地流积分和两个谱区。原文命题 3.1 给出积分的对易性，第 4.2 节给出平坦基底坐标。具体纤维模型和局部平凡性判据来自本次形式化。",
+      "motivation": "分离算子的特征值越过重根边界时从实数变为复数，而哈密顿系统始终定义在同一个实余切丛上。即使积分值是正则值，按谱区切开的纤维部分也可能发生变化。",
+      "statement": "描述该系统的 Liouville 叶状结构。对每组积分值 $(h,f)\\in\\mathbb R^2$，分类完整共同水平集 $\\Phi^{-1}(h,f)$ 的拓扑与连通分支，包括其奇异部分。描述该共同水平集与 $R$、$C$ 的交，以及它们在完整共同水平集中与重根边界 $B$ 的关系。\n\n确定这个族的分岔值。以积分值附近不存在局部拓扑平凡化作为判据，分别确定完整纤维的分岔值和保留分区、边界的纤维分岔值。设 $U$ 是 $(h,f)$ 的一个邻域，保分区的平凡化指在 $U$ 上的同胚 $\\Phi^{-1}(U)\\cong U\\times\\Phi^{-1}(h,f)$，它将 $R$、$C$、$B$ 内的对应部分送到 $U$ 与中心纤维中相应部分的乘积。",
+      "title": "无势 Benenti 系统的 Liouville 叶状结构"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-213844-DB47-BKMPotentialFreeLiouvilleFoliation",
+  "review_scope": {
+    "boundary_cases": "The repeated-root set belongs to the nonnegative region and is tracked separately. At zero first integral, the second value is split by sign and the zero value pair has its marked zero section.",
+    "correspondence": {
+      "conclusion": "The target gives a global coordinate form, the exact critical locus, a homeomorphic model of each fiber with marked subsets, and two exact classifications of local topological bifurcation values.",
+      "correspondence": "Coordinate projections encode the Hamiltonian and its first integral, the discriminant sign and equality encode the two regions and boundary, and a homeomorphism commuting with the value projection encodes local product structure.",
+      "definitions": "The canonical real cotangent coordinates give four real variables and two ordered integral values. The integral pair has the sign of the paper’s geodesic Hamiltonian and the negative of its second geodesic integral.",
+      "hypotheses": "All real phase points and all real pairs of joint integral values are included. There is no potential, compactness restriction, or requirement of distinct real eigenvalues.",
+      "reviewer": "site-review-ozRKwNu7W8nwYaMji1RZBOqgOM5ETueT2-z4qQLMOA4",
+      "scope": "The chosen answer is the marked topological classification in the fixed two-dimensional potential-free system. It formalizes the open wording about bifurcation by local topological triviality over the value plane.",
+      "source_statement": "Section 4.1, Problem 5 asks for the Liouville foliation of the system just defined, the difference between the two spectral regions, and whether there is a bifurcation."
+    },
+    "dependencies": "The original integral formulas and Proposition 3.1 justify the geometric reading. The Lean target uses real analysis and topology from Mathlib and assumes neither a classification nor a product theorem.",
+    "domains": "The phase space is the real cotangent bundle over the affine plane and the values range over the whole real plane. The region named for complex eigenvalues is still part of the real phase space.",
+    "nonvacuity": "The phase and value spaces are concrete real products. Each value has a nonempty level and the region conditions impose genuine constraints, including levels missing the nonnegative region entirely.",
+    "preparer": "site-publication-5e5228ac6b4ff97a677704576c46fb7ea1530ae2",
+    "reviewer": "site-review-ozRKwNu7W8nwYaMji1RZBOqgOM5ETueT2-z4qQLMOA4",
+    "source_sha256": "a51ad05ac383e06deddcb9e67355cbd2d695efd21b0f829043e85769eb6bf14c",
+    "target_digest": "db627427152aa732f5b941a23247948c0b642ebad5363290cbd11c3f559ce842"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexey V. Bolsinov",
+      "Andrey Yu. Konyaev",
+      "Vladimir S. Matveev"
+    ],
+    "locator": "Section 4.1, Problem 5, PDF page 27",
+    "path": "README.md",
+    "prior_credit": "Bolsinov, Konyaev and Matveev pose the question and give the commuting quadratic integrals and the two spectral regions. Proposition 3.1 gives the general commuting geodesic integrals.",
+    "revision": "5e5228ac6b4ff97a677704576c46fb7ea1530ae2",
+    "sha256": "a51ad05ac383e06deddcb9e67355cbd2d695efd21b0f829043e85769eb6bf14c"
+  },
+  "source_digest": "a51ad05ac383e06deddcb9e67355cbd2d695efd21b0f829043e85769eb6bf14c",
+  "sources": {
+    "README.md": {
+      "sha256": "a51ad05ac383e06deddcb9e67355cbd2d695efd21b0f829043e85769eb6bf14c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet Phase := ℝ × ℝ × ℝ × ℝ\nlet Level := ℝ × ℝ\nlet w : Phase → ℝ := fun p => p.1\nlet z : Phase → ℝ := fun p => p.2.1\nlet p1 : Phase → ℝ := fun p => p.2.2.1\nlet p2 : Phase → ℝ := fun p => p.2.2.2\nlet h0 : Phase → ℝ := fun p => (2 * p1 p * p2 p + w p * (p2 p) ^ 2) / 2\nlet f0 : Phase → ℝ := fun p =>\n  (-((p1 p) ^ 2) - 2 * w p * p1 p * p2 p + (z p - (w p) ^ 2) * (p2 p) ^ 2) / 2\nlet momentum : Phase → Level := fun p => (h0 p, f0 p)\nlet discriminant : Phase → ℝ := fun p => (w p) ^ 2 - 4 * z p\nlet zeroSection : Phase → Prop := fun p => p1 p = 0 ∧ p2 p = 0\nlet Fiber := fun (b : Level) => {p : Phase // momentum p = b}\n-- In the model, the four coordinate projections have the order (x, y, u, v).\nlet model : Level → Set Phase := fun b =>\n  {q | (b.1 ≠ 0 ∧ w q = 0 ∧ p1 q = 0 ∧ p2 q ≠ 0) ∨\n    (b = (0, 0) ∧ p1 q = 0 ∧ (p2 q = 0 ∨ z q = 0)) ∨\n    (b.1 = 0 ∧ p1 q = 0 ∧ p2 q ≠ 0 ∧\n      ((0 < b.2 ∧ z q = 1) ∨ (b.2 < 0 ∧ z q = -1))) ∨\n    (b.1 = 0 ∧ b.2 < 0 ∧ p2 q = 0 ∧ (p1 q = -1 ∨ p1 q = 1))}\nlet localProduct : Bool → Level → Prop := fun preserveRegions b =>\n  ∃ U : Set Level, IsOpen U ∧ b ∈ U ∧\n    ∃ e : {p : Phase // momentum p ∈ U} ≃ₜ ({c : Level // c ∈ U} × Fiber b),\n      ∀ p : {p : Phase // momentum p ∈ U},\n        (e p).1.val = momentum p.val ∧\n          (preserveRegions = true →\n            ((0 ≤ discriminant p.val ↔ 0 ≤ discriminant (e p).2.val) ∧\n              (discriminant p.val = 0 ↔ discriminant (e p).2.val = 0)))\n-- A global change of cotangent coordinates gives the joint family.\n(∃ e : Phase ≃ₜ Phase, ∀ p : Phase,\n  let q := e p\n  w q = w p ∧ z q = z p - (w p) ^ 2 / 4 ∧\n    p1 q = p1 p + w p * p2 p / 2 ∧ p2 q = p2 p ∧\n    h0 p = p1 q * p2 q ∧\n    2 * f0 p = z q * (p2 q) ^ 2 - w q * h0 p - (p1 q) ^ 2) ∧\n(∀ p : Phase,\n  (∃ a b : ℝ, (a ≠ 0 ∨ b ≠ 0) ∧\n    a • fderiv ℝ h0 p + b • fderiv ℝ f0 p = 0) ↔ zeroSection p) ∧\n-- Every full fiber is classified with its two regional parts and its critical set.\n(∀ b : Level,\n  ∃ e : Fiber b ≃ₜ ↥(model b), ∀ p : Fiber b,\n    (0 ≤ discriminant p.val ↔ z (e p).val ≤ 0) ∧\n    (discriminant p.val = 0 ↔ z (e p).val = 0) ∧\n    (zeroSection p.val ↔ b = (0, 0) ∧ p2 (e p).val = 0)) ∧\n-- Local topological triviality of the full map and of the map with regions marked.\n(∀ b : Level, (¬ localProduct false b) ↔ b.1 = 0 ∧ b.2 ≤ 0) ∧\n(∀ b : Level, (¬ localProduct true b) ↔ b.1 = 0)\n\n)\n",
+    "state": "preparing",
+    "target_digest": "db627427152aa732f5b941a23247948c0b642ebad5363290cbd11c3f559ce842"
+  },
+  "target_id": "proposition"
+}
